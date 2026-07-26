@@ -1,0 +1,14 @@
+{
+  "name": "testing-basics-project",
+  "version": "1.0.0",
+  "description": "אתם בונים את מנוע התמחור של חנות אונליין קטנה.\r המנהלת ביקשה בקשה אחת: **לפני שמעלים לייצור — כל חישוב חייב להיות מכוסה בבדיקות.**",
+  "main": "index.js",
+  "scripts": {
+    "start": "node store-calc.js",
+    "test": "node --test store-calc.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
