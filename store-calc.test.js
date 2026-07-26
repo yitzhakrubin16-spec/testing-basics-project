@@ -61,7 +61,25 @@ describe("calculateCartTotal", () => {
 
 
 describe("validatePrice", () => {
+   it("error message in case of str as price", () => {
+    assert.throws(() => validatePrice("100"), {
+      message: "price must be a number"
+    });
+  });
 
+  it("error message in case of negative price", () => {
+    assert.throws(() => validatePrice(-100), {
+      message: "price must not be negative"
+    });
+  });
+
+  it("does not throw for price 0", () => {
+    assert.doesNotThrow(() => validatePrice(0));
+  });
+
+  it("does not throw for positive price", () => {
+    assert.doesNotThrow(() => validatePrice(5));
+  });
 });
 
 
