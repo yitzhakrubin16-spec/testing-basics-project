@@ -27,6 +27,19 @@ describe("calculateDiscount", () => {
 
 
 describe("applyTax", () => {
+  it("test price 100, tax rate 17%. expected price: 117.", () => {
+    assert.equal(applyTax(100, 0.17), 117);
+  });
+
+  it("test price 0, tax rate 17%. expected price: 0.", () => {
+    assert.equal(applyTax(0, 0.17), 0);
+  });
+
+  it("error message in case of str as price", () => {
+    assert.throws(() => applyTax("100", 0.17), {
+      message: "price and tax Rate must be numbers"
+    });
+  });
 
 });
 
