@@ -17,7 +17,7 @@ export function applyTax(price, taxRate){
     throw new Error("price and tax Rate must be numbers");
   }
 
-  return price * (1+taxRate);
+  return price * (1 + taxRate);
 }
 
 export function calculateCartTotal(items){
