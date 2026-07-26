@@ -45,6 +45,17 @@ describe("applyTax", () => {
 
 
 describe("calculateCartTotal", () => {
+  it("test cart with 1 product: [{ price : 5, quantity : 2 }]. expected total: 10.", () => {
+    assert.equal(calculateCartTotal([{ price: 5, quantity: 2 }]), 10);
+  });
+
+  it("calculates total for multiple products", () => {
+    assert.equal(calculateCartTotal([{ price: 0, quantity: 5 }, { price: 5, quantity: 2 }, { price: 10, quantity: 1 }]), 20);
+  });
+
+  it("test empty cart. expected total: 0.", () => {
+    assert.equal(calculateCartTotal([]), 0);
+  });
 
 });
 
