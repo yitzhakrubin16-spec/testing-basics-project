@@ -1,4 +1,10 @@
-import { calculateDiscount, applyTax, calculateCartTotal, validatePrice, formatPrice} from "./store-calc.js";
+import {
+  calculateDiscount,
+  applyTax,
+  calculateCartTotal,
+  validatePrice,
+  formatPrice
+} from "./store-calc.js";
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -84,5 +90,17 @@ describe("validatePrice", () => {
 
 
 describe("formatPrice", () => {
+  it("error message in case of str as amount", () => {
+    assert.throws(() => formatPrice("100"), {
+      message: "amount must be a number"
+    });
+  });
 
+  it("format 100. expected output: ₪100.00", () => {
+    assert.equal(formatPrice(100), "₪100.00");
+  });
+
+  it("format 49.9. expected output: ₪49.90", () => {
+    assert.equal(formatPrice(49.9), "₪49.90");
+  });
 });
